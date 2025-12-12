@@ -1,0 +1,7 @@
+{
+  "name": "OSINT Lens",
+  "description": "Professional OSINT verification tool utilizing Multi-Agent Architecture with specialized Forensic Specialist and Lead Analyst agents. Features Reverse Image Search, Video Keyframe Extraction, and advanced AI-generated/synthetic forgery detection.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
