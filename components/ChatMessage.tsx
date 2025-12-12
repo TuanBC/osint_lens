@@ -347,7 +347,8 @@ const ThinkingIndicator: React.FC = () => {
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isLast, onImageSearch }) => {
   const isUser = message.sender === Sender.User;
-  const isWelcome = message.id === 'welcome';
+  // Check if ID starts with 'welcome' to support dynamic welcome IDs (e.g. welcome-123456)
+  const isWelcome = message.id.startsWith('welcome');
   
   // Logic to separate Thinking Trace from Report
   let logicTraceContent: string | null = null;

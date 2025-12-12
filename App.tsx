@@ -151,14 +151,20 @@ const App: React.FC = () => {
     if (messages.length > 1 && !window.confirm("CONFIRM SYSTEM RESET?\n\nThis will archive the current investigation and clear the workspace.")) {
       return;
     }
+    // Generate a new ID for the welcome message to force a fresh render and animation
     setMessages([{
-      id: 'welcome',
+      id: `welcome-${generateId()}`,
       sender: Sender.Bot,
       text: "**OSINT Lens** initialized.\n\nSystem is ready for multi-modal analysis. Upload media or documents to begin forensic verification.",
       timestamp: new Date()
     }]);
     setAttachments([]);
     setInputText('');
+    setIsLoading(false); // Reset loading state
+    
+    // Clear refs
+    if (fileInputRef.current) fileInputRef.current.value = '';
+    if (textareaRef.current) textareaRef.current.style.height = 'auto';
   };
 
   const executeSend = async (text: string, currentAttachments: Attachment[]) => {
